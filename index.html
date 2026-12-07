@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#047857">
+  <meta name="description" content="Estoque Fácil: cadastro, movimentação e consulta de estoque para pequenos comércios.">
+  <title>Estoque Fácil | Painel de estoque</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z M3 8l9 5 9-5 M12 13v8 M7.5 5.5l9 5v4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M4 7h15l-4-4 M20 17H5l4 4 M19 7l-4 4 M5 17l4-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m10.3 4-8 14a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0Z M12 9v4 M12 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></symbol>
+  </svg>
+
+  <aside class="sidebar">
+    <a class="brand" href="#estoque" aria-label="Estoque Fácil, início">
+      <span class="brand-mark"><svg class="icon"><use href="#i-box"/></svg></span>
+      <span>Estoque<span class="brand-light">Fácil<span class="brand-dot">.</span></span></span>
+    </a>
+    <p class="nav-label">ÁREA DE TRABALHO</p>
+    <nav aria-label="Navegação principal">
+      <a class="nav-link active" href="#estoque" aria-current="page"><svg class="icon"><use href="#i-grid"/></svg><span>Painel de estoque</span></a>
+      <a class="nav-link" href="#cadastro"><svg class="icon"><use href="#i-plus"/></svg><span>Cadastro de produtos</span></a>
+      <a class="nav-link" href="#movimentacoes"><svg class="icon"><use href="#i-move"/></svg><span>Movimentações</span></a>
+    </nav>
+    <div class="sidebar-note"><span class="note-icon"><svg class="icon"><use href="#i-box"/></svg></span><strong>Organização que simplifica.</strong><p>Seu estoque em dia.<br>Mais tranquilidade na rotina.</p></div>
+    <div class="sidebar-footer"><span class="avatar">EF</span><div><strong>Seu espaço de estoque</strong><span>Simples, do início ao fim</span></div></div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar"><div class="breadcrumb">Estoque Fácil <span>/</span> <strong id="breadcrumb-page">Painel de estoque</strong></div><span class="storage-pill" id="storage-pill">Conectando…</span></header>
+    <main id="main" tabindex="-1">
+      <div class="storage-notice" id="storage-notice"><svg class="icon"><use href="#i-info"/></svg><p id="storage-description">Preparando seu estoque…</p></div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+      <div id="load-error" class="error-panel" role="alert" hidden><p id="load-error-text"></p><button id="retry-load" class="button secondary" type="button">Tentar novamente</button></div>
+
+      <section id="screen-estoque" class="screen" aria-labelledby="title-estoque">
+        <div class="page-heading"><div><p class="eyebrow">VISÃO GERAL</p><h1 id="title-estoque">Painel de estoque</h1><p>Acompanhe seus produtos e saiba o que precisa de atenção.</p></div><a class="button primary" href="#cadastro"><svg class="icon"><use href="#i-plus"/></svg>Novo produto</a></div>
+        <div class="stats">
+          <article class="stat-card"><div><p>Produtos cadastrados</p><strong id="stat-products">—</strong><span>Itens diferentes no seu estoque</span></div><span class="stat-icon green"><svg class="icon"><use href="#i-box"/></svg></span></article>
+          <article class="stat-card"><div><p>Unidades em estoque</p><strong id="stat-units">—</strong><span>Total de unidades disponíveis</span></div><span class="stat-icon blue"><svg class="icon"><use href="#i-layers"/></svg></span></article>
+          <article class="stat-card"><div><p>Produtos com estoque baixo</p><strong id="stat-low">—</strong><span>Com 5 unidades ou menos</span></div><span class="stat-icon amber"><svg class="icon"><use href="#i-alert"/></svg></span></article>
+        </div>
+        <div class="panel inventory-panel">
+          <div class="panel-heading"><div><h2>Seus produtos <span id="product-count" class="count">0</span></h2><p>As informações que você precisa, em um só lugar.</p></div><a class="text-link" href="#movimentacoes"><svg class="icon"><use href="#i-move"/></svg>Registrar movimentação</a></div>
+          <div class="table-toolbar"><label class="search-field"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">Pesquisar por nome</span><input id="search" type="search" placeholder="Pesquisar por nome do produto…" maxlength="100" autocomplete="off"></label><span class="stock-legend"><span></span>Estoque baixo: até 5 unidades</span></div>
+          <p id="loading" class="empty-description" role="status">Carregando produtos…</p>
+          <div class="table-wrap" id="products-table-wrap" hidden><table><caption class="sr-only">Produtos e quantidades disponíveis</caption><thead><tr><th scope="col">Produto</th><th scope="col">Categoria</th><th scope="col">Preço unitário</th><th scope="col">Quantidade</th><th scope="col">Situação</th></tr></thead><tbody id="products-body"></tbody></table></div>
+          <div id="empty-products" class="empty-state" hidden><span class="empty-icon"><svg class="icon"><use href="#i-box"/></svg></span><h3>Seu estoque começa aqui</h3><p>Cadastre seu primeiro produto para acompanhar<br class="desktop-only"> quantidades, entradas e saídas com facilidade.</p><a class="button primary" href="#cadastro"><svg class="icon"><use href="#i-plus"/></svg>Cadastrar primeiro produto</a></div>
+          <div id="empty-search" class="empty-state" hidden><span class="empty-icon"><svg class="icon"><use href="#i-search"/></svg></span><h3>Nenhum produto encontrado</h3><p>Tente outro nome ou limpe a pesquisa.</p><button type="button" class="button secondary" id="clear-search">Limpar pesquisa</button></div>
+          <div class="table-footer"><span id="result-count" role="status" aria-live="polite">Aguardando produtos</span><span>Pequenos detalhes. Estoque em ordem.</span></div>
+        </div>
+        <p class="bottom-note"><svg class="icon"><use href="#i-check"/></svg>Uma visão simples para cuidar melhor do seu negócio.</p>
+      </section>
+
+      <section id="screen-cadastro" class="screen" aria-labelledby="title-cadastro" hidden>
+        <div class="page-heading"><div><p class="eyebrow">CADASTRO</p><h1 id="title-cadastro">Novo produto</h1><p>Preencha os dados para adicionar um produto ao seu estoque.</p></div></div>
+        <div class="form-layout"><div class="panel"><div class="panel-heading"><div><h2>Informações do produto</h2><p>Todos os campos são obrigatórios.</p></div><span class="stat-icon green"><svg class="icon"><use href="#i-box"/></svg></span></div>
+          <form id="product-form"><fieldset id="product-fields" disabled><div class="form-grid">
+            <div class="field full"><label for="product-name">Nome do produto</label><input id="product-name" name="name" placeholder="Ex.: Caderno universitário" maxlength="100" required autocomplete="off"></div>
+            <div class="field full"><label for="product-category">Categoria</label><input id="product-category" name="category" placeholder="Ex.: Papelaria" maxlength="60" required autocomplete="off"></div>
+            <div class="field"><label for="product-price">Preço unitário (R$)</label><input id="product-price" name="price" type="text" inputmode="decimal" placeholder="0,00" maxlength="12" required aria-describedby="price-help"><small id="price-help">Use até duas casas decimais. Ex.: 12,90.</small></div>
+            <div class="field"><label for="product-quantity">Quantidade inicial</label><input id="product-quantity" name="quantity" type="number" min="0" max="1000000" step="1" placeholder="0" required aria-describedby="quantity-help"><small id="quantity-help">Quantidade inteira, a partir de zero.</small></div>
+          </div><div class="form-actions"><a class="button secondary" href="#estoque">Cancelar</a><button class="button primary" type="submit"><svg class="icon"><use href="#i-check"/></svg><span>Cadastrar produto</span></button></div></fieldset></form>
+        </div><aside class="help-card"><span class="stat-icon green"><svg class="icon"><use href="#i-info"/></svg></span><h2>Um bom começo</h2><p>Use um nome fácil de reconhecer e uma categoria que ajude a organizar seus produtos.</p><hr><strong>A quantidade inicial é o saldo de hoje.</strong><p>Depois do cadastro, registre novas entradas e saídas na tela de movimentações.</p><span class="help-tag">Estoque baixo: até 5 unidades</span></aside></div>
+      </section>
+
+      <section id="screen-movimentacoes" class="screen" aria-labelledby="title-movimentacoes" hidden>
+        <div class="page-heading"><div><p class="eyebrow">CONTROLE DO DIA A DIA</p><h1 id="title-movimentacoes">Movimentações</h1><p>Registre o que entra e o que sai. Seu estoque fica atualizado.</p></div></div>
+        <div class="form-layout"><div class="panel"><div class="panel-heading"><div><h2>Registrar movimentação</h2><p>Todos os campos são obrigatórios.</p></div><span class="stat-icon green"><svg class="icon"><use href="#i-move"/></svg></span></div>
+          <form id="movement-form"><fieldset id="movement-fields" disabled><div class="form-grid">
+            <div class="field full"><label for="movement-product">Produto</label><select id="movement-product" name="productId" required><option value="">Selecione um produto</option></select></div>
+            <div class="balance full" id="current-balance" role="status">Selecione um produto para consultar o saldo.</div>
+            <fieldset class="type-field full"><legend>Tipo de movimentação</legend><div class="type-options"><label><input type="radio" name="type" value="entrada" checked required><span><svg class="icon"><use href="#i-plus"/></svg>Entrada<small>Adicionar ao estoque</small></span></label><label><input type="radio" name="type" value="saida" required><span><svg class="icon"><use href="#i-move"/></svg>Saída<small>Retirar do estoque</small></span></label></div></fieldset>
+            <div class="field full"><label for="movement-quantity">Quantidade</label><input id="movement-quantity" name="quantity" type="number" min="1" max="1000000" step="1" placeholder="Informe a quantidade" required><small>Informe um número inteiro maior que zero.</small></div>
+          </div><div class="form-actions"><a class="button secondary" href="#estoque">Cancelar</a><button class="button primary" type="submit"><svg class="icon"><use href="#i-check"/></svg><span>Registrar movimentação</span></button></div></fieldset></form>
+          <p class="form-empty" id="movement-empty" hidden>Cadastre um produto para começar. <a href="#cadastro">Ir para cadastro</a></p>
+        </div><aside class="help-card"><span class="stat-icon green"><svg class="icon"><use href="#i-check"/></svg></span><h2>Cada unidade conta</h2><p><strong>Entrada:</strong> produtos recebidos aumentam a quantidade disponível.</p><p><strong>Saída:</strong> produtos vendidos ou retirados diminuem a quantidade.</p><hr><strong>Seu saldo sempre protegido.</strong><p>Uma saída maior que o estoque disponível será impedida.</p></aside></div>
+        <div class="panel history-panel"><div class="panel-heading"><div><h2>Últimas movimentações</h2><p>Os 20 registros mais recentes deste estoque.</p></div></div><div id="empty-movements" class="empty-description">Nenhuma movimentação registrada.</div><div id="movements-table-wrap" class="table-wrap" hidden><table><caption class="sr-only">Últimas movimentações de estoque</caption><thead><tr><th scope="col">Produto</th><th scope="col">Tipo</th><th scope="col">Quantidade</th><th scope="col">Saldo após registro</th><th scope="col">Data e hora</th></tr></thead><tbody id="movements-body"></tbody></table></div></div>
+      </section>
+      <footer class="page-footer"><span>Estoque Fácil<span class="brand-dot">.</span></span><span>Controle de estoque, sem complicação.</span></footer>
+    </main>
+  </div>
+  <noscript>Ative o JavaScript no navegador para utilizar o Estoque Fácil.</noscript>
+</body>
+</html>
